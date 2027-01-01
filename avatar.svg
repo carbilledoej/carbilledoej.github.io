@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Cartoon portrait of a man with glasses"><defs><clipPath id="c"><circle cx="200" cy="200" r="200"/></clipPath><clipPath id="f"><path id="fp" d="M112 168Q112 92 200 92T288 168V210Q286 262 248 292Q200 322 152 292Q114 262 112 210Z"/></clipPath><clipPath id="s"><path d="M20 410Q26 344 92 328L158 312Q200 340 242 312L308 328Q374 344 380 410Z"/></clipPath></defs>
+<g clip-path="url(#c)"><path fill="#ffb454" d="M0 0h400v400H0z"/><circle cx="310" cy="90" r="150" fill="#ffc67c"/>
+<path d="M20 410Q26 344 92 328L158 312Q200 340 242 312L308 328Q374 344 380 410Z" fill="#2c5170"/><path clip-path="url(#s)" d="M250 300Q300 350 290 410H400V300Z" fill="#1f3d57"/>
+<path d="M162 262h76v56Q200 350 162 318Z" fill="#c98a5e"/><path d="M162 284Q200 322 238 284V304Q200 332 162 304Z" fill="#ad7049"/>
+<path d="M154 306Q200 350 246 306L254 320Q200 368 146 320Z" fill="#37648a"/>
+<ellipse cx="108" cy="204" rx="17" ry="25" fill="#dda074"/><ellipse cx="292" cy="204" rx="17" ry="25" fill="#c98a5e"/><path d="M103 194q10 6 6 20M297 194q-10 6-6 20" fill="none" stroke="#ad7049" stroke-width="4" stroke-linecap="round"/>
+<use href="#fp" fill="#e5ab80"/>
+<g clip-path="url(#f)"><path d="M262 90Q276 200 240 262Q220 300 190 320H300V90Z" fill="#d3966a"/>
+<path d="M140 276Q166 268 176 274Q200 284 224 274Q234 268 260 276Q246 322 200 322T140 276Z" fill="#33231c" opacity=".88"/></g>
+<path d="M98 184Q84 92 150 66Q216 38 268 74Q312 104 300 186L289 192Q290 158 274 138Q240 150 196 140Q160 150 128 140Q112 160 111 194Z" fill="#1c1a20"/><path d="M128 140Q150 110 196 104Q168 124 160 145ZM196 140Q214 112 252 108Q230 128 228 145Z" fill="#35323d"/><path d="M140 84Q180 56 226 66Q184 70 150 96Z" fill="#45414f"/>
+<path d="M134 170Q154 158 176 168M224 168Q246 158 266 170" fill="none" stroke="#1c1a20" stroke-width="8" stroke-linecap="round"/>
+<g fill="#fff"><ellipse cx="156" cy="203" rx="15" ry="13"/><ellipse cx="244" cy="203" rx="15" ry="13"/></g><g fill="#2a1a14"><circle cx="157" cy="204" r="10"/><circle cx="243" cy="204" r="10"/></g><g fill="#fff"><circle cx="153" cy="200" r="3.5"/><circle cx="239" cy="200" r="3.5"/></g>
+<g fill="#fff" fill-opacity=".16" stroke="#16161b" stroke-width="5.5" stroke-linejoin="round"><path d="M132 178H176Q188 178 188 192L184 218Q178 232 160 232H148Q130 232 126 214L122 192Q122 178 132 178Z"/><path d="M268 178H224Q212 178 212 192L216 218Q222 232 240 232H252Q270 232 274 214L278 192Q278 178 268 178Z"/></g><path d="M188 194Q200 184 212 194M122 192L110 188M278 192L290 188" fill="none" stroke="#16161b" stroke-width="5.5" stroke-linecap="round"/><path d="M134 192l14-10M226 192l14-10" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+<path d="M188 236Q200 248 214 236" fill="none" stroke="#ad7049" stroke-width="6" stroke-linecap="round"/>
+<path d="M172 256Q200 280 228 256Q200 262 172 256Z" fill="#fff" stroke="#8a3f33" stroke-width="5" stroke-linejoin="round"/></g></svg>
