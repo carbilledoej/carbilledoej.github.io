@@ -11,6 +11,7 @@
 <style>
 :root{color-scheme:light;--ink:#12303f;--sky:#a9d8ee;--grass:#256b45;--mango:#ffc62e;--blue:#0f5c8c;--plum:#4d0f30}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
@@ -83,15 +84,7 @@ footer .ln{display:flex;flex-wrap:wrap;gap:4px 24px}footer .ln a{display:inline-
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="soil"><stop offset="0" stop-color="#c47a45"/><stop offset="1" stop-color="#8a4a2b"/></linearGradient>
-<g id="tarsier"><ellipse cy="2" rx="62" ry="8" fill="#1a4f32"/>
-<path d="M38-14Q92-20 82-70Q76-96 92-112" fill="none" stroke="#7a4a2c" stroke-width="8" stroke-linecap="round"/>
-<path d="M-44 0Q-54-76 0-80Q54-76 44 0Z" fill="#b5764a"/><path d="M14-79Q54-70 44 0H14Q36-36 14-79Z" fill="#8f5835"/><path d="M-24 0Q-28-52 0-54Q28-52 24 0Z" fill="#f1d3a8"/>
-<path d="M-42-150Q-84-186-82-142Q-72-116-44-122ZM42-150Q84-186 82-142Q72-116 44-122Z" fill="#8f5835"/><path d="M-50-148Q-74-164-73-142Q-66-128-50-130ZM50-148Q74-164 73-142Q66-128 50-130Z" fill="#eba58c"/>
-<ellipse cy="-118" rx="58" ry="50" fill="#b5764a"/><path d="M20-165Q58-154 58-116Q52-74 8-69Q46-104 20-165Z" fill="#8f5835" opacity=".7"/>
-<circle cx="-25" cy="-120" r="25" fill="#fff"/><circle cx="25" cy="-120" r="25" fill="#fff"/><circle cx="-23" cy="-118" r="18" fill="#3a1c10"/><circle cx="23" cy="-118" r="18" fill="#3a1c10"/><circle cx="-29" cy="-125" r="6" fill="#fff"/><circle cx="17" cy="-125" r="6" fill="#fff"/>
-<ellipse cy="-97" rx="6" ry="4" fill="#5d3019"/><path d="M-12-88Q0-76 12-88" fill="none" stroke="#5d3019" stroke-width="4" stroke-linecap="round"/>
-<circle cy="-30" r="25" fill="#e39a10"/><circle cx="-2" cy="-32" r="23" fill="#ffd350"/><path d="M-8-18V-46H2Q11-45 11-37T2-28H-8M-14-40H16M-14-34H16" fill="none" stroke="#8a5a06" stroke-width="4"/>
-<path d="M-42-50Q-46-28-24-24M42-50Q46-28 22-24" fill="none" stroke="#8f5835" stroke-width="11" stroke-linecap="round"/></g>
+<g id="tarsier"><ellipse cy="0" rx="62" ry="7" fill="#1a4f32"/><image href="tarsave.png" x="-96" y="-186" width="192" height="192"/></g>
 <g id="plant"><ellipse cx="6" cy="2" rx="50" ry="7" fill="#1a4f32"/><path d="M0-58V-150M0-78Q-44-84-56-122M0-78Q44-84 56-122" fill="none" stroke="#21734a" stroke-width="8" stroke-linecap="round"/><path d="M0-96Q-26-98-32-122Q-6-120 0-96ZM0-96Q26-98 32-122Q6-120 0-96Z" fill="#3e8e5a"/>
 <path d="M-46-58H46L36 0H-36Z" fill="#c9523c"/><path d="M16-58H46L36 0H12Z" fill="#96331f"/><path d="M-54-70H54V-52H-54Z" fill="#d9634c"/><path d="M20-70H54V-52H20Z" fill="#b8432f"/>
 <g id="fl"><g fill="#fff"><circle cy="-176" r="14"/><circle cx="17" cy="-163" r="14"/><circle cx="11" cy="-143" r="14"/><circle cx="-11" cy="-143" r="14"/><circle cx="-17" cy="-163" r="14"/></g><circle cy="-158" r="11" fill="#ffc62e"/></g><use href="#fl" x="-58" y="32"/><use href="#fl" x="58" y="32"/>
@@ -161,8 +154,8 @@ footer .ln{display:flex;flex-wrap:wrap;gap:4px 24px}footer .ln a{display:inline-
 {
 const $=i=>document.getElementById(i);
 // AlkanSaya screenshots come from the app's own page; if none can load, show the mascot drawing
-const base='https://carbilledoej.github.io/expense-tracker/Screenshot_20261231_';
-const shots=[['155619','Home screen with monthly spending'],['155657','Adding an expense with the number pad'],['155626','Budget and spending graph'],['155636','Monthly list of expenses'],['155643','Goals and streaks']];
+const base='https://carbilledoej.github.io/expense-tracker/v4-';
+const shots=[['home', 'Home screen with monthly spending and Bakunawa, a folklore friend'], ['add', 'Adding an expense with the number pad'], ['graph', 'Budget and spending graph'], ['recap', 'Monthly recap for December'], ['goals', 'Goals page with a weekly streak']];
 for(const [n,alt] of shots){const im=new Image();im.alt=alt;im.onerror=()=>{im.remove();if(!$('shots').children.length){$('shots').hidden=true;$('art').removeAttribute('hidden')}};$('shots').append(im);im.src=base+n+'.jpg'}
 
 const todo=[['gas','Isara ang gas','Turn off the gas'],['plug','Bunutin ang plantsa','Unplug the iron'],['light','Patayin ang ilaw','Turn off the lights'],['dog','I-lock ang kulungan','Lock the dog cage'],['door','I-lock ang pinto','Lock the door']],done={gas:true};
