@@ -1,0 +1,295 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Munting Duwende</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A playable virtual pet game prototype starring a duwende, a small earth-mound spirit from Philippine folklore. The player coaxes it out of its punso, then feeds it, sweeps, plays hide and seek, leaves offerings and watches it grow into one of four adult forms. Illustrated backyard scene with day and night, and tester controls to speed up time. Also known as a Tamagotchi-style or digital pet game.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#4d0f30;--card:#671a43;--line:#8d3763;--ink:#fff;--soft:#f6cfe0;--mango:#ffc22e;--dark:#3a0a23}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.4 "Baloo 2",ui-rounded,"Trebuchet MS",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:14px;background:var(--card);padding:6px 12px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#7d2654}button:active{transform:translateY(2px)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:100%}
+#scene{position:relative;overflow:hidden;min-height:320px;background:#8fd0e8}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+#say{position:absolute;left:50%;top:max(16px,env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:86%;background:#fff;color:var(--dark);border-radius:18px;padding:8px 16px;font-weight:600;text-align:center;line-height:1.25}
+#panel{padding-block:16px 24px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));display:grid;gap:14px;align-content:start}
+.top{display:flex;gap:10px;align-items:center}
+#name{flex:1;background:none;border:0;border-bottom:2px dashed var(--line);font-size:30px;font-weight:700;line-height:1.1;padding:2px 0;width:100%}
+#coins{background:var(--mango);color:var(--dark);font-weight:700;border-radius:99px;padding:4px 14px;white-space:nowrap}
+#info{color:var(--soft);margin:0}
+.m{display:grid;grid-template-columns:118px minmax(0,1fr) 34px;gap:10px;align-items:center;margin-block:5px}
+.m span small{color:var(--soft);font-size:13px}
+.bar{height:16px;border-radius:9px;background:var(--dark);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--mango);transition:width .4s}
+.bar.low i{background:#ff6b5e}
+.m b{text-align:right;font-variant-numeric:tabular-nums}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.acts button{display:grid;justify-items:center;gap:2px;padding:9px 4px;font-weight:600;line-height:1.15}
+.acts button:last-child{grid-column:1/-1}
+.acts svg{width:30px;height:30px}
+.acts small{color:var(--soft);font-size:13px;font-weight:500}
+.acts .on{background:var(--mango);color:var(--dark)}.acts .on small{color:var(--dark)}
+#tray{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));background:var(--dark);border-radius:16px;padding:10px}
+#tray button{text-align:left;line-height:1.2}#tray small{display:block;color:var(--soft);font-size:13px}
+details{border-top:2px solid var(--line);padding-top:8px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+summary::after{content:"+";margin-left:auto;font-size:24px}details[open] summary::after{content:"–"}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-block:4px 12px}.row button[aria-pressed=true]{background:var(--mango);color:var(--dark)}
+details p{margin:0;color:var(--soft)}
+#game{position:absolute;inset:0;background:#2f7d4a;display:grid;grid-template-rows:auto 1fr;padding:14px}
+#score{display:flex;justify-content:space-between;font-weight:700;font-size:20px;text-align:center}
+#holes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center}
+.hole{background:none!important;padding:0;height:100%;position:relative;overflow:hidden;border-radius:20px}
+.hole svg{width:100%;height:100%;max-height:170px;display:block;margin:auto}
+.hole .pop{transform:translateY(75px);transition:transform .14s}.hole.up .pop{transform:none}
+#pet{cursor:pointer}
+.bob{animation:bob 1.6s ease-in-out infinite alternate}
+.shake{animation:shake .35s}
+@keyframes bob{to{transform:translateY(-5px)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(max-width:640px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:46vh auto}#scene{min-height:290px}#name{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main>
+<section id="scene" aria-label="Backyard">
+<svg id="world" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0"/><stop id="s2" offset=".75"/></linearGradient>
+<linearGradient id="soil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c47a45"/><stop offset="1" stop-color="#8a4a2b"/></linearGradient>
+<clipPath id="trunk"><path id="tk" d="M-60 340C10 300 20 220 8 120L0-60H86C74 60 78 210 122 322Q60 346-60 340Z"/></clipPath>
+</defs>
+<rect x="-400" y="-400" width="1200" height="800" fill="url(#sky)"/>
+<g id="stars" fill="#fff"><circle cx="150" cy="40" r="1.6"/><circle cx="215" cy="85" r="1.3"/><circle cx="260" cy="30" r="1.8"/><circle cx="375" cy="55" r="1.5"/><circle cx="345" cy="120" r="1.2"/><circle cx="180" cy="130" r="1.3"/></g>
+<circle id="orb" cx="300" cy="90" r="27"/>
+<path d="M-400 262Q-150 190 90 236T330 206Q500 180 800 250V400H-400Z" fill="#79b7a0"/>
+<path d="M-400 286Q0 232 220 262T800 256V400H-400Z" fill="#4f9f6b"/>
+<!-- bahay kubo -->
+<g transform="translate(296 196)"><path d="M8 46V80M68 46V80M38 46V80" stroke="#5b3320" stroke-width="5"/><rect x="2" y="22" width="72" height="32" fill="#d9a35b"/><path d="M50 22H74V54H50Z" fill="#b57d3d"/><rect x="14" y="29" width="18" height="14" fill="#5b3320"/><path d="M-12 26L22-16H54L88 26Z" fill="#9a6a35"/><path d="M54-16L88 26H56L40-16Z" fill="#7a4f25"/></g>
+<path d="M-400 300Q-60 276 200 290T800 288V400H-400Z" fill="#3f8f45"/>
+<path d="M-400 348Q100 318 800 346V400H-400Z" fill="#2f7a3b"/>
+<!-- balete -->
+<g><path d="M-60 340C10 300 20 220 8 120L0-60H86C74 60 78 210 122 322Q60 346-60 340Z" fill="#7b5238"/>
+<g clip-path="url(#trunk)"><path d="M-70 350V-60H30C24 90 46 220 10 350Z" fill="#573624"/><path d="M52-60C46 90 48 210 80 340M68-60C62 80 64 200 104 330" fill="none" stroke="#9a6c4b" stroke-width="5"/></g>
+<path d="M96 40V190M112 30V150M128 34V118" stroke="#6b4630" stroke-width="4" stroke-linecap="round"/>
+<path d="M-300-400H150Q196-60 178 10Q160 52 124 42Q104 78 66 56Q30 84-4 54Q-60 80-300 40Z" fill="#256b3a"/><path d="M-300-400H120Q150-60 140-6Q112 22 90 6Q60 36 30 12Q-10 34-300 6Z" fill="#348a48"/></g>
+<!-- punso -->
+<g id="mound" style="cursor:pointer"><ellipse cx="322" cy="346" rx="66" ry="9" fill="#1f5a2c"/><path d="M262 346C268 316 284 308 292 286C300 264 330 258 344 280C354 300 376 312 384 346Z" fill="url(#soil)"/><path d="M308 346C306 322 336 322 336 346Z" fill="#3d1e12"/><path d="M290 306q8 3 14 0M342 300q8 5 14 3M284 326q6 3 10 1" stroke="#6b361f" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g id="dirt"></g>
+<g id="pet" role="button" aria-label="Your duwende"></g>
+<rect id="dim" x="-400" y="-400" width="1200" height="800" fill="#0d1446" pointer-events="none"/>
+<g id="flies" fill="#ffe97a" pointer-events="none"><circle cx="150" cy="270" r="2.6"/><circle cx="250" cy="240" r="2.2"/><circle cx="205" cy="225" r="2"/><circle cx="370" cy="255" r="2.4"/></g>
+</svg>
+<div id="say" role="status" aria-live="polite"></div>
+<div id="game" hidden><div id="score"><span id="pts"></span><span id="secs"></span></div><div id="holes"></div></div>
+</section>
+<section id="panel">
+<div><div class="top"><input id="name" aria-label="Pet name" maxlength="14" autocomplete="off"><span id="coins"></span></div><p id="info"></p></div>
+<div id="meters"></div>
+<div class="acts" id="acts"></div>
+<div id="tray" hidden></div>
+<details id="tester"><summary>Tester controls</summary>
+<p>Time speed</p><div class="row" id="speeds"></div>
+<p>Skip ahead</p><div class="row" id="skips"></div>
+<p>Jump to an adult form</p><div class="row" id="forms"></div>
+<p id="hidden"></p><div class="row" style="margin-top:12px"><button id="reset">Start over</button></div>
+</details>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),H=36e5,D=24*H,KEY='munting-duwende-1',clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+const fresh=()=>({t:Date.now(),real:Date.now(),name:'Munti',born:0,taps:0,gutom:70,saya:70,linis:80,lakas:80,galang:50,asked:false,tampo:false,away:false,alays:0,alayDay:'',nap:false,awakeUntil:0,sick:false,dirtyH:0,careSum:0,careH:0,coins:15,hat:'pula',hats:['pula'],form:'',speed:60,gift:''});
+let S,playing=false,msgUntil=0,pokes=[],lastKey='',tray='';
+const METERS=[['gutom','Gutom','fullness',6],['saya','Saya','happiness',5],['linis','Linis','cleanliness',4],['lakas','Lakas','energy',5]];
+const FOODS=[['saging','Saging',0,14,0,'Free from the yard'],['kakanin','Kakanin',5,28,3,'Very filling'],['taho','Taho',6,18,12,'Sweet and happy'],['salabat','Salabat',4,4,0,'Cures sipon (a cold)']];
+const HATS=[['pula','Red pointed hat',0],['dahon','Banana leaf',12],['salakot','Salakot',20]];
+const FORMS={puti:['Duwendeng Puti','Kind. Leaves 5 coins each morning.'],itim:['Duwendeng Itim','Mischievous. Hides 3 coins each morning, and laughs.'],ginto:['Duwendeng Ginto','Radiant. Earns double coins in Taguan.'],nuno:['Nuno','Wise, grumpy and polite.']};
+const day=()=>Math.floor((S.t-S.born)/D)+1;
+const stage=()=>!S.born?'punso':day()<=2?'munti':day()<=6?'bata':'adult';
+const hour=()=>new Date(S.t).getHours();
+const dstr=()=>new Date(S.t).toDateString();
+const asleep=()=>!!S.born&&!S.away&&(S.nap||((hour()>=21||hour()<6)&&S.t>=S.awakeUntil));
+const say=(m,sec=4)=>{$('say').textContent=m;msgUntil=Date.now()+sec*1000};
+function pickForm(){const c=S.careH?S.careSum/S.careH:60;return S.galang>=80&&c>=70?'ginto':S.galang>=50?(c>=45?'puti':'nuno'):'itim'}
+
+/* ---- time: runs in 10-minute game steps, so long absences are fair ---- */
+function sim(ms){
+  let left=Math.min(ms,14*D);S.t+=ms-left;
+  while(left>0){const d=Math.min(left,6e5),h=d/H;left-=d;S.t+=d;
+    if(!S.born||S.away)continue;
+    const z=asleep(),f=z?.5:1;
+    S.gutom=clamp(S.gutom-6*h*f);S.saya=clamp(S.saya-5*h*f*(S.sick?2:1));S.linis=clamp(S.linis-4*h*f);
+    S.lakas=clamp(S.lakas+(z?(S.gutom>0?12:0):-5)*h);
+    if(S.nap&&S.lakas>=100)S.nap=false;
+    if(S.linis<15){S.dirtyH+=h;if(S.dirtyH>6&&!S.sick){S.sick=true;say('Hatsing! May sipon ako... salabat, please?',6)}}else S.dirtyH=0;
+    S.careSum+=(S.gutom+S.saya+S.linis+S.lakas)/4*h;S.careH+=h;
+    if(stage()==='adult'&&!S.form){S.form=pickForm();say('Lumaki na ako! Isa na akong '+FORMS[S.form][0]+'!',8)}
+    if(S.form&&hour()>=6&&S.gift!==dstr()){S.gift=dstr();if(S.form==='puti'){S.coins+=5;say('May iniwan akong regalo: 5 coins!',5)}if(S.form==='itim'&&S.coins>2){S.coins-=3;S.saya=clamp(S.saya+8);say('Hihihi! Nasaan kaya ang 3 coins mo?',5)}}
+    if(METERS.every(m=>S[m[0]]<=0)){S.away=true;S.alays=0;S.nap=false}
+    if(S.galang<25)S.tampo=true;
+  }
+}
+
+/* ---- drawing ---- */
+function hatSvg(h){return{pula:'<path d="M-27-94Q-10-112 6-146Q12-112 27-94Q0-84-27-94Z" fill="#e0263c"/><path d="M6-146Q12-112 27-94Q18-90 8-89Q12-116 6-146Z" fill="#a81529"/><circle cx="6" cy="-146" r="5" fill="#ffc22e"/>',
+dahon:'<path d="M-46-88Q-20-122 48-108Q36-84-46-88Z" fill="#5cb548"/><path d="M-46-88Q0-100 48-108Q36-84-46-88Z" fill="#3b8f35"/><path d="M-46-88Q0-102 48-108" stroke="#c9e88a" stroke-width="2.5" fill="none"/>',
+salakot:'<path d="M-44-90Q-14-112 0-126Q14-112 44-90Q0-78-44-90Z" fill="#dca24c"/><path d="M0-126Q14-112 44-90Q24-84 10-83Q12-106 0-126Z" fill="#a8702a"/><path d="M-26-98Q0-90 26-98" stroke="#8a5620" stroke-width="2.5" fill="none"/><circle cy="-127" r="4" fill="#8a5620"/>'}[h]||''}
+function petSvg(st,mood,form,hat){
+  const C={puti:['#f3c9a0','#dba577','#f7f4ea','#cfcaba'],itim:['#8d5a3c','#6d4029','#2d2438','#1b1524'],ginto:['#f5c98d','#dd9f58','#ffc22e','#d98e0b'],nuno:['#c99a73','#a67650','#6d7a4a','#4d5932']}[form]||['#d99a66','#b87744','#2f9bb0','#1f7385'];
+  const back=mood==='tampo',k=st==='munti'?.66:st==='bata'?.84:1,beard=form==='nuno'?'#d9d6cc':form==='puti'?'#fff':'';
+  const eye=mood==='sleep'?'<path d="M-18-64q6 5 12 0M6-64q6 5 12 0" stroke="#2b1410" stroke-width="3" fill="none" stroke-linecap="round"/>'
+   :`<circle cx="-12" cy="-65" r="6.5" fill="#2b1410"/><circle cx="12" cy="-65" r="6.5" fill="#2b1410"/><circle cx="-14" cy="-68" r="2.3" fill="#fff"/><circle cx="10" cy="-68" r="2.3" fill="#fff"/>`;
+  const mouth=mood==='sad'?'<path d="M-7-44q7-7 14 0" stroke="#2b1410" stroke-width="3" fill="none" stroke-linecap="round"/>':mood==='sleep'?'<circle cy="-47" r="3" fill="#7a2b22"/>':'<path d="M-9-50Q0-36 9-50Z" fill="#7a2b22"/>';
+  return `<g transform="scale(${k*1.12})"><ellipse rx="34" ry="6" fill="#1f5a2c"/><path d="M-20-6q-8 0-8 6h22v-8zM20-6q8 0 8 6H6v-8z" fill="${C[1]}"/>
+  <path d="M-24-4Q-30-36 0-38Q30-36 24-4Q0 4-24-4Z" fill="${C[2]}"/><path d="M6-38Q30-34 24-4Q16 0 6 0Q16-20 6-38Z" fill="${C[3]}"/>
+  <circle cx="-27" cy="-20" r="6" fill="${C[0]}"/><circle cx="27" cy="-20" r="6" fill="${C[1]}"/>
+  <path d="M-26-72Q-52-86-54-70Q-46-56-26-56ZM26-72Q52-86 54-70Q46-56 26-56Z" fill="${C[1]}"/>
+  <ellipse cy="-65" rx="32" ry="29" fill="${C[0]}"/><path d="M12-92Q34-84 32-62Q28-38 4-36Q24-60 12-92Z" fill="${C[1]}" opacity=".55"/>
+  ${back?'<path d="M-30-66Q-30-96 0-95Q30-96 30-66Q18-48 0-50Q-18-48-30-66Z" fill="#3a2018"/>':
+  `<path d="M-29-76Q-24-96 0-95Q24-96 29-76Q14-86 2-82Q-12-88-29-76Z" fill="${beard||'#3a2018'}"/>${beard?`<path d="M-26-54Q-22-${form==='nuno'?'4':'16'} 0-${form==='nuno'?'2':'12'}Q22-${form==='nuno'?'4':'16'} 26-54Q12-46 0-50Q-12-46-26-54Z" fill="${beard}"/>`:''}${eye}${mouth}<ellipse cy="-56" rx="5" ry="4" fill="${C[1]}"/><circle cx="-21" cy="-54" r="5" fill="#f0705e" opacity=".55"/><circle cx="21" cy="-54" r="5" fill="#f0705e" opacity=".55"/>`}
+  ${mood==='sick'?'<path d="M3-52q5 8 0 11q-5-3 0-11" fill="#9fe3ff"/>':''}${form==='ginto'?'<path d="M-52-110l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM50-36l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff2a8"/>':''}
+  ${st==='munti'?'<path d="M0-94q-6-16 6-20q2 12-6 20" fill="#5cb548"/>':hatSvg(hat)}</g>`}
+const I={
+pakain:'<path d="M4 16h24a12 11 0 0 1-24 0z" fill="#fff"/><path d="M8 15a8 7 0 0 1 16 0z" fill="#ffc22e"/>',
+linis:'<path d="M23 3L14 16" stroke="#dca24c" stroke-width="3"/><path d="M9 14l9 6-7 9L3 23z" fill="#ffc22e"/>',
+laro:'<path d="M4 27c2-9 7-8 9-15 2-4 6-4 8 0 2 7 6 6 8 15z" fill="#dc8a4e"/><path d="M12 27c0-8 9-8 9 0z" fill="#3a0a23"/>',
+tulog:'<path d="M20 4a12 12 0 1 0 8 18A11 11 0 0 1 20 4z" fill="#ffe69a"/>',
+tabi:'<path d="M4 6h24v16H15l-7 6v-6H4z" fill="#fff"/><path d="M9 12h14M9 17h9" stroke="#671a43" stroke-width="2.5"/>',
+alay:'<path d="M5 18h22l-4 9H9z" fill="#5cb548"/><circle cx="12" cy="14" r="5" fill="#ffc22e"/><circle cx="20" cy="14" r="5" fill="#ff8d6b"/>',
+bihis:'<path d="M2 22Q12 15 16 6Q20 15 30 22Q16 28 2 22Z" fill="#dca24c"/>'};
+const ACTS=[['tabi','Tabi-tabi po','ask politely'],['pakain','Pakain','feed'],['linis','Linis','sweep'],['laro','Taguan','play'],['tulog','Tulog','nap'],['alay','Alay','offering'],['bihis','Bihis','hats']];
+$('acts').innerHTML=ACTS.map(a=>`<button id="a-${a[0]}"><svg viewBox="0 0 32 32" aria-hidden="true">${I[a[0]]}</svg><span>${a[1]}</span><small>${a[2]}</small></button>`).join('');
+$('meters').innerHTML=METERS.map(m=>`<div class="m"><span>${m[1]} <small>${m[2]}</small></span><div class="bar" id="b-${m[0]}"><i></i></div><b id="v-${m[0]}"></b></div>`).join('');
+
+function idle(){
+  if(!S.born)return S.asked?(S.taps?'May gumagalaw... tap the punso again!':'Now tap the punso gently.'):'Someone lives in this punso. Say "Tabi-tabi po" first.';
+  if(S.away)return `${S.name} went back into the punso. Leave ${3-S.alays} more alay.`;
+  if(S.tampo)return 'Hmp! Nagtatampo ako. (Say sorry with an alay.)';
+  if(asleep())return 'Zzz... zzz...';if(S.sick)return 'Hatsing! Gusto ko ng salabat...';
+  if(S.gutom<30)return 'Gutom na ako...';if(S.linis<30)return 'Ang dumi ng punso ko!';if(S.lakas<25)return 'Inaantok na ako...';if(S.saya<30)return 'Laro tayo, please?';
+  return S.saya>75?'Ang saya-saya ko!':'Kumusta, kaibigan?'}
+function render(){
+  const st=stage(),z=asleep(),h=hour(),night=h>=19||h<5,edge=h===5||h===6||h===17||h===18;
+  const sky=night?['#141a52','#4a3f8c']:edge?['#e8618c','#ffc27a']:['#3fa9dc','#c9eef2'];
+  $('s1').setAttribute('stop-color',sky[0]);$('s2').setAttribute('stop-color',sky[1]);
+  $('orb').setAttribute('fill',night?'#fff6cf':edge?'#ffe08a':'#fff0a0');$('orb').setAttribute('cy',edge?178:90);
+  $('stars').style.opacity=$('flies').style.opacity=night?1:0;$('dim').style.opacity=night?.36:edge?.08:0;
+  const mood=S.tampo?'tampo':z?'sleep':S.sick?'sick':METERS.some(m=>S[m[0]]<25)?'sad':'happy';
+  const key=[st,mood,S.form,S.hat,S.away].join();
+  if(key!==lastKey){lastKey=key;$('pet').innerHTML=st==='punso'||S.away?'':`<g transform="translate(206 346)"><g class="${mood==='happy'?'bob':''}">${petSvg(st,mood,S.form,S.hat)}</g></g>`}
+  const n=st==='punso'?0:S.linis<20?6:S.linis<45?4:S.linis<70?2:0;
+  $('dirt').innerHTML=[[150,360],[256,364],[300,372],[120,378],[226,380],[350,366]].slice(0,n).map(p=>`<path d="M${p[0]} ${p[1]}q8-10 20-2q-8 9-20 2" fill="#b8742f"/><path d="M${p[0]+10} ${p[1]+6}q9-4 14 3q-9 4-14-3" fill="#8a5a1e"/>`).join('');
+  for(const m of METERS){const v=Math.round(S[m[0]]),b=$('b-'+m[0]);b.firstChild.style.width=v+'%';b.classList.toggle('low',v<30);$('v-'+m[0]).textContent=st==='punso'?'–':v}
+  $('coins').textContent=S.coins+' coins';
+  const time=new Date(S.t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+  $('info').textContent=(st==='punso'?'Still in the punso':`Day ${day()} · ${st==='munti'?'Munting Duwende':st==='bata'?'Batang Duwende':FORMS[S.form||'puti'][0]}`)+' · '+time;
+  const ok=S.born&&!S.away&&!S.tampo&&!playing;
+  for(const k of['pakain','linis','laro','tulog'])$('a-'+k).disabled=!ok;
+  $('a-tabi').disabled=S.away||playing;$('a-tabi').classList.toggle('on',S.asked);
+  $('a-alay').disabled=!S.born||playing;$('a-alay').classList.toggle('on',S.tampo||S.away);
+  $('a-bihis').disabled=!ok||st==='munti';$('a-bihis').lastChild.textContent=st==='munti'||st==='punso'?'from day 3':'hats';
+  $('a-tulog').children[1].textContent=z?'Gisingin':'Tulog';$('a-tulog').lastChild.textContent=z?'wake':'nap';
+  if(tray&&!ok){tray='';drawTray()}
+  const c=S.careH?Math.round(S.careSum/S.careH):0;
+  $('hidden').textContent=`Hidden values: Galang ${Math.round(S.galang)}, average care ${c}.`+(S.form?' '+FORMS[S.form][1]:S.born?` Heading toward ${FORMS[pickForm()][0]}.`:'');
+  for(const b of $('speeds').children)b.setAttribute('aria-pressed',+b.dataset.v===S.speed);
+  if(Date.now()>msgUntil){const t=idle();if($('say').textContent!==t)$('say').textContent=t}
+}
+function save(){S.real=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function done(){save();render()}
+function shake(el){el.classList.remove('shake');void el.getBoundingClientRect();el.classList.add('shake')}
+function respect(n){S.galang=clamp(S.galang+n);if(S.galang<25)S.tampo=true}
+
+/* ---- actions ---- */
+function drawTray(){
+  $('tray').hidden=!tray;$('a-pakain').classList.toggle('on',tray==='food');$('a-bihis').classList.toggle('on',tray==='hat');
+  $('tray').innerHTML=tray==='food'?FOODS.map(f=>`<button data-k="${f[0]}"><b>${f[1]}</b> ${f[2]?f[2]+' coins':''}<small>${f[5]}</small></button>`).join(''):tray==='hat'?HATS.map(f=>`<button data-k="${f[0]}"><b>${f[1]}</b><small>${S.hat===f[0]?'Wearing now':S.hats.includes(f[0])?'Owned, tap to wear':f[2]+' coins'}</small></button>`).join(''):''}
+$('tray').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+  if(tray==='food'){const f=FOODS.find(x=>x[0]===k);
+    if(asleep())say('Zzz... tulog pa ako.');
+    else if(S.coins<f[2])say('Kulang ang coins. Play Taguan to earn more.');
+    else if(k==='salabat'&&S.sick){S.coins-=f[2];S.sick=false;S.dirtyH=0;S.saya=clamp(S.saya+10);say('Ahh, magaling na ako. Salamat!')}
+    else if(S.gutom>92)say('Busog na ako!');
+    else{S.coins-=f[2];S.gutom=clamp(S.gutom+f[3]);S.saya=clamp(S.saya+f[4]);say(f[1]+'! Ang sarap!')}
+  }else{const f=HATS.find(x=>x[0]===k);
+    if(!S.hats.includes(k)){if(S.coins<f[2]){say('Kulang ang coins. Play Taguan to earn more.');return}S.coins-=f[2];S.hats.push(k);S.saya=clamp(S.saya+15)}
+    S.hat=k;say('Bagay ba sa akin?');drawTray()}
+  done()};
+const DO={
+tabi(){S.asked=true;say(S.born?'Sige, makikiraan ka.':'The mound goes quiet. It is listening...')},
+pakain(){tray=tray==='food'?'':'food';drawTray()},
+bihis(){tray=tray==='hat'?'':'hat';drawTray()},
+linis(){if(S.linis>90)return say('Malinis pa!');
+  S.linis=clamp(S.linis+45);
+  if(S.asked){S.asked=false;respect(2);S.saya=clamp(S.saya+4);say('Salamat sa pagpapaalam!')}
+  else{respect(-5);S.saya=clamp(S.saya-10);shake($('mound'));say('Hoy! Hindi ka nagpaalam! (Say "Tabi-tabi po" first.)',5)}},
+tulog(){if(asleep()){S.nap=false;S.awakeUntil=S.t+2*H;respect(-3);say('Hmmm... ang aga pa...')}
+  else if(S.lakas>90)say('Hindi pa ako inaantok!');else{S.nap=true;S.awakeUntil=0;say('Good night...')}},
+alay(){
+  if(S.away){S.alays++;if(S.alays>=3){S.away=false;S.tampo=false;for(const m of METERS)S[m[0]]=55;S.galang=Math.max(S.galang,35);S.awakeUntil=S.t+2*H;say('Bumalik na ako. Na-miss kita!',6)}else say('Something stirs inside the punso...');return}
+  if(S.tampo){S.tampo=false;S.galang=Math.max(S.galang+3,32);S.saya=clamp(S.saya+10);S.alayDay=dstr();return say('Sige na nga... bati na tayo.',5)}
+  if(S.alayDay===dstr())return say('May alay na ngayon. Bukas naman!');
+  S.alayDay=dstr();respect(3);S.saya=clamp(S.saya+6);say('Para sa akin? Salamat!')},
+laro(){if(asleep())return say('Zzz... tulog pa ako.');if(S.lakas<12)return say('Pagod na ako...');startGame()}};
+for(const a of ACTS)$('a-'+a[0]).onclick=()=>{DO[a[0]]();done()};
+$('mound').onclick=()=>{if(S.born){if(!S.away)say('That is home.');return}
+  shake($('mound'));
+  if(!S.asked){say('Grrr! The mound rumbles. Say "Tabi-tabi po" first.');return}
+  S.taps++;msgUntil=0;
+  if(S.taps>=3){S.born=S.t;S.awakeUntil=S.t+2*H;S.asked=false;say('Hello po! Ako ang bago mong alaga!',6)}
+  done()};
+$('pet').onclick=()=>{if(asleep())return say('Zzz...');if(S.tampo)return say('Hmp!');
+  const n=Date.now();pokes=pokes.filter(p=>n-p<4000);pokes.push(n);shake($('pet'));
+  if(pokes.length>4){respect(-3);pokes=[];say('Aray! Tama na!')}else{if(pokes.length===1)S.saya=clamp(S.saya+1);say('Hihihi!',2)}done()};
+
+/* ---- Taguan ---- */
+let G=null;
+const frog='<ellipse cy="-20" rx="30" ry="22" fill="#a7d13c"/><path d="M8-41Q30-36 30-20Q28 0 4 2Q22-18 8-41Z" fill="#7da524"/><circle cx="-15" cy="-42" r="10" fill="#a7d13c"/><circle cx="15" cy="-42" r="10" fill="#7da524"/><circle cx="-15" cy="-43" r="5" fill="#222"/><circle cx="15" cy="-43" r="5" fill="#222"/><path d="M-14-20q14 10 28 0" stroke="#3c5a10" stroke-width="3" fill="none"/>';
+function startGame(){playing=true;$('scene').scrollIntoView({block:'start'});tray='';drawTray();$('game').hidden=false;$('say').hidden=true;
+  $('holes').innerHTML=Array.from({length:6},(_,i)=>`<button class="hole" data-i="${i}" aria-label="Punso ${i+1}"><svg viewBox="0 0 120 130"><g class="pop"></g><path d="M8 130C12 104 30 104 38 84Q60 66 82 84C90 104 108 104 112 130Z" fill="url(#soil)"/></svg></button>`).join('');
+  G={pts:0,end:Date.now()+20000,up:-1,who:'',next:Date.now()+600};gameTick()}
+function gameTick(){if(!G)return;const n=Date.now();
+  if(n>=G.end)return endGame();
+  if(n>=G.next){const hs=$('holes').children;if(G.up>=0){hs[G.up].classList.remove('up');G.up=-1;G.next=n+220}
+    else{let i;do i=Math.floor(Math.random()*6);while(i===G.last);G.up=G.last=i;G.who=Math.random()<.28?'frog':'pet';
+      hs[i].querySelector('.pop').innerHTML=`<g transform="translate(60 ${G.who==='frog'?88:100}) scale(.72)">${G.who==='frog'?frog:petSvg('bata','happy',S.form,stage()==='munti'?'':S.hat)}</g>`;
+      hs[i].classList.add('up');G.next=n+Math.max(620,1150-(20000-(G.end-n))*.025)}}
+  $('pts').textContent='Found: '+G.pts;$('secs').textContent=Math.ceil((G.end-n)/1000)+'s · avoid the palaka';
+  setTimeout(gameTick,60)}
+$('holes').onpointerdown=e=>hit(e.target.closest('.hole'));
+$('holes').onclick=e=>{if(e.detail===0)hit(e.target.closest('.hole'))};
+function hit(b){if(!b||!G||+b.dataset.i!==G.up)return;G.pts=Math.max(0,G.pts+(G.who==='pet'?1:-2));b.classList.remove('up');G.up=-1;G.next=Date.now()+220}
+function endGame(){const p=G.pts;G=null;playing=false;$('game').hidden=true;$('say').hidden=false;
+  const c=p*(S.form==='ginto'?2:1);S.coins+=c;S.saya=clamp(S.saya+8+p*2);S.lakas=clamp(S.lakas-10);S.gutom=clamp(S.gutom-4);
+  say(p?`Nahuli mo ako ng ${p} beses! +${c} coins`:'Hihihi, hindi mo ako nahuli!',5);prev=Date.now();done()}
+
+/* ---- tester ---- */
+$('speeds').innerHTML=[[1,'Real time'],[60,'1 sec = 1 min'],[600,'1 sec = 10 min']].map(x=>`<button data-v="${x[0]}">${x[1]}</button>`).join('');
+$('speeds').onclick=e=>{const v=e.target.dataset.v;if(v){S.speed=+v;done()}};
+$('skips').innerHTML=[[1,'+1 hour'],[8,'+8 hours'],[24,'+1 day']].map(x=>`<button data-v="${x[0]}">${x[1]}</button>`).join('');
+$('skips').onclick=e=>{const v=e.target.dataset.v;if(v&&!playing){sim(v*H);done()}};
+$('forms').innerHTML=Object.keys(FORMS).map(k=>`<button data-v="${k}">${FORMS[k][0]}</button>`).join('');
+$('forms').onclick=e=>{const v=e.target.dataset.v;if(!v||playing)return;S.born=Math.min(S.born||S.t,S.t-6*D);S.form=v;S.gift=dstr();S.away=S.tampo=S.sick=S.nap=S.asked=false;S.awakeUntil=S.t+2*H;S.galang={puti:65,itim:35,ginto:90,nuno:60}[v];for(const m of METERS)S[m[0]]=Math.max(S[m[0]],70);say('Ako si '+S.name+', ang '+FORMS[v][0]+'!',5);done()};
+let sure=0;
+$('reset').onclick=()=>{if(playing)return;if(Date.now()-sure>4000){sure=Date.now();$('reset').textContent='Tap again to erase this duwende';setTimeout(()=>$('reset').textContent='Start over',4000);return}
+  sure=0;$('reset').textContent='Start over';const sp=S.speed;S=fresh();S.speed=sp;tray='';drawTray();$('name').value=S.name;msgUntil=0;done()};
+$('name').oninput=()=>{S.name=$('name').value.trim()||'Munti';save()};
+
+let prev=Date.now();
+function tick(){const n=Date.now(),d=n-prev;prev=n;if(playing)return;
+  sim(d>4000||document.hidden?d:d*S.speed);done()}
+function start(data){let o=data&&data.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  S=Object.assign(fresh(),o||{});$('name').value=S.name;
+  if(o&&o.real){const gone=Math.max(0,Date.now()-o.real);sim(gone);if(gone>H&&S.born&&!S.away)say('Bumalik ka! Na-miss kita.',5)}
+  prev=Date.now();done();setInterval(tick,1000)}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+</body></html>

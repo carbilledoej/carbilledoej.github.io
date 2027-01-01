@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EJ's simple apps</title>
+<meta name="claude:search" content="A portfolio homepage for four small apps: AlkanSaya (expense tracker), Bago Umalis (leaving-home checklist), Inom Gamot (medicine reminder) and Munting Duwende (virtual pet game). Illustrated, colourful bands, one per app, with small working demos to tap. Also known as an app showcase or app gallery.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Four simple apps designed and built by Emmanuel John Carbilledo: an expense tracker, a leaving-home checklist, a medicine reminder and a virtual pet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#12303f;--sky:#a9d8ee;--grass:#256b45;--mango:#ffc62e;--blue:#0f5c8c;--plum:#4d0f30}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.6vw,60px)}h2{font-size:clamp(36px,4.6vw,52px)}h3{font-size:22px}
+p{margin:0;max-width:60ch}a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid #1b62c4;outline-offset:3px}
+.in{max-width:1240px;margin-inline:auto}
+.band,header,.intro{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(44px,6vw,88px)}
+header{padding-block:14px}
+header .in{display:flex;gap:4px 18px;align-items:center}
+header a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
+header a:first-child{margin-right:auto;text-decoration:none}
+.intro{padding-block:clamp(16px,3vw,40px) 8px}
+.intro p{font-size:19px;margin-top:14px}
+/* the yard: four characters, each a link to its app */
+.yard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.yard a{--g:var(--grass);display:flex;flex-direction:column;text-decoration:none;color:#fff;background:linear-gradient(transparent 0 calc(100% - 118px),var(--g) 0)}
+.yard svg{display:block;width:100%;height:clamp(170px,23vw,300px)}
+.yard span{height:90px;padding:6px 10px 0;text-align:center;line-height:1.25;font-size:16px}
+.yard b{display:block;font:700 clamp(20px,2vw,26px)/1.15 "Baloo 2","Trebuchet MS",sans-serif}
+.yard a:hover svg{transform:translateY(-6px)}.yard svg{transition:transform .2s}
+/* app bands */
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.txt{display:grid;gap:16px;justify-items:start}
+.txt .lead{font-size:21px;line-height:1.4}
+ul{margin:0;padding-left:1.1em;display:grid;gap:6px;max-width:58ch}
+.state{font-weight:700;border-radius:99px;padding:5px 16px;background:var(--ink);color:#fff;font-size:15px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 26px;border-radius:16px;background:var(--ink);color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+.btn:hover{filter:brightness(1.15)}
+.note{font-size:15px}
+.phone{width:min(100%,350px);margin-inline:auto;border:10px solid #0b1f2a;border-radius:40px;background:#eef5f8;color:var(--ink);padding:16px 14px;display:grid;gap:9px;align-content:start}
+.phone svg{display:block;width:100%}
+.phone h3{font:700 23px/1.2 "Atkinson Hyperlegible",Verdana,sans-serif}
+.phone button{width:100%;text-align:left;border-radius:16px;border:3px solid #8fa9b6;background:#fff;min-height:58px}
+#list{display:grid;gap:8px}
+#list button{display:flex;align-items:center;gap:12px;padding:6px 12px;line-height:1.15;font-weight:700;font-size:18px}
+#list small{display:block;font-weight:400;font-size:15px;color:#3b5664}
+#list i{flex:none;width:32px;height:32px;border-radius:50%;border:3px solid #8fa9b6;display:grid;place-items:center}
+#list i::after{content:"";width:8px;height:14px;margin-top:-4px;border:solid transparent;border-width:0 4px 4px 0;transform:rotate(45deg)}
+#list [aria-pressed=true]{background:#ddf1e3;border-color:#21734a}
+#list [aria-pressed=true] i{background:#21734a;border-color:#21734a}#list [aria-pressed=true] i::after{border-color:#fff}
+#house *{transition:fill .4s,opacity .4s}
+#meds{display:grid;gap:10px}
+#meds button{padding:0;overflow:hidden;display:block}
+#meds .who{display:flex;gap:12px;align-items:center;padding:7px 10px;font-size:16px;color:#3b5664;line-height:1.2}
+#meds .who svg{width:50px;flex:none}#meds b{display:block;font-size:21px;color:var(--ink)}
+#meds em{display:block;font-style:normal;font-weight:700;padding:6px 12px;font-size:17px}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px}
+.shots img{flex:none;width:min(66vw,250px);border-radius:26px;border:7px solid #0b1f2a;scroll-snap-align:start;background:#fff}
+.art{width:100%;max-width:440px;margin-inline:auto;display:block}
+#alkansaya{background:var(--mango)}
+#bago-umalis{background:var(--blue);color:#fff}#bago-umalis .state{background:#fff;color:var(--ink)}
+#inom-gamot{background:#fff}
+#munting-duwende{background:var(--plum);color:#fff}#munting-duwende .state,#munting-duwende .btn{background:#ffc22e;color:#3a0a23}
+.scene{border-radius:28px;overflow:hidden}.scene svg{display:block;width:100%}
+#how{background:var(--grass);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin-top:28px}.steps p{margin-top:6px}
+footer{background:var(--ink);color:#fff}
+footer .in{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between}
+footer .ln{display:flex;flex-wrap:wrap;gap:4px 24px}footer .ln a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:821px){.flip .txt{order:2}}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.yard{grid-template-columns:repeat(2,minmax(0,1fr))}.yard svg{height:160px}
+.yard a:nth-child(n+3){background:linear-gradient(#8fd0a0 0 calc(100% - 118px),#1d5737 0)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="soil"><stop offset="0" stop-color="#c47a45"/><stop offset="1" stop-color="#8a4a2b"/></linearGradient>
+<g id="tarsier"><ellipse cy="2" rx="62" ry="8" fill="#1a4f32"/>
+<path d="M38-14Q92-20 82-70Q76-96 92-112" fill="none" stroke="#7a4a2c" stroke-width="8" stroke-linecap="round"/>
+<path d="M-44 0Q-54-76 0-80Q54-76 44 0Z" fill="#b5764a"/><path d="M14-79Q54-70 44 0H14Q36-36 14-79Z" fill="#8f5835"/><path d="M-24 0Q-28-52 0-54Q28-52 24 0Z" fill="#f1d3a8"/>
+<path d="M-42-150Q-84-186-82-142Q-72-116-44-122ZM42-150Q84-186 82-142Q72-116 44-122Z" fill="#8f5835"/><path d="M-50-148Q-74-164-73-142Q-66-128-50-130ZM50-148Q74-164 73-142Q66-128 50-130Z" fill="#eba58c"/>
+<ellipse cy="-118" rx="58" ry="50" fill="#b5764a"/><path d="M20-165Q58-154 58-116Q52-74 8-69Q46-104 20-165Z" fill="#8f5835" opacity=".7"/>
+<circle cx="-25" cy="-120" r="25" fill="#fff"/><circle cx="25" cy="-120" r="25" fill="#fff"/><circle cx="-23" cy="-118" r="18" fill="#3a1c10"/><circle cx="23" cy="-118" r="18" fill="#3a1c10"/><circle cx="-29" cy="-125" r="6" fill="#fff"/><circle cx="17" cy="-125" r="6" fill="#fff"/>
+<ellipse cy="-97" rx="6" ry="4" fill="#5d3019"/><path d="M-12-88Q0-76 12-88" fill="none" stroke="#5d3019" stroke-width="4" stroke-linecap="round"/>
+<circle cy="-30" r="25" fill="#e39a10"/><circle cx="-2" cy="-32" r="23" fill="#ffd350"/><path d="M-8-18V-46H2Q11-45 11-37T2-28H-8M-14-40H16M-14-34H16" fill="none" stroke="#8a5a06" stroke-width="4"/>
+<path d="M-42-50Q-46-28-24-24M42-50Q46-28 22-24" fill="none" stroke="#8f5835" stroke-width="11" stroke-linecap="round"/></g>
+<g id="plant"><ellipse cx="6" cy="2" rx="50" ry="7" fill="#1a4f32"/><path d="M0-58V-150M0-78Q-44-84-56-122M0-78Q44-84 56-122" fill="none" stroke="#21734a" stroke-width="8" stroke-linecap="round"/><path d="M0-96Q-26-98-32-122Q-6-120 0-96ZM0-96Q26-98 32-122Q6-120 0-96Z" fill="#3e8e5a"/>
+<path d="M-46-58H46L36 0H-36Z" fill="#c9523c"/><path d="M16-58H46L36 0H12Z" fill="#96331f"/><path d="M-54-70H54V-52H-54Z" fill="#d9634c"/><path d="M20-70H54V-52H20Z" fill="#b8432f"/>
+<g id="fl"><g fill="#fff"><circle cy="-176" r="14"/><circle cx="17" cy="-163" r="14"/><circle cx="11" cy="-143" r="14"/><circle cx="-11" cy="-143" r="14"/><circle cx="-17" cy="-163" r="14"/></g><circle cy="-158" r="11" fill="#ffc62e"/></g><use href="#fl" x="-58" y="32"/><use href="#fl" x="58" y="32"/>
+<g transform="translate(-16 -36) rotate(-18)"><rect x="-4" y="0" width="44" height="20" rx="10" fill="#fff"/><path d="M18 0H30A10 10 0 0 1 30 20H18Z" fill="#ffc62e"/></g></g>
+<g id="duwende"><ellipse rx="34" ry="6" fill="#1a4f32"/><path d="M-20-6q-8 0-8 6h22v-8zM20-6q8 0 8 6H6v-8z" fill="#b87744"/><path d="M-24-4Q-30-36 0-38Q30-36 24-4Q0 4-24-4Z" fill="#2f9bb0"/><path d="M6-38Q30-34 24-4Q16 0 6 0Q16-20 6-38Z" fill="#1f7385"/><circle cx="-27" cy="-20" r="6" fill="#d99a66"/><circle cx="27" cy="-20" r="6" fill="#b87744"/><path d="M-26-72Q-52-86-54-70Q-46-56-26-56ZM26-72Q52-86 54-70Q46-56 26-56Z" fill="#b87744"/><ellipse cy="-65" rx="32" ry="29" fill="#d99a66"/><path d="M12-92Q34-84 32-62Q28-38 4-36Q24-60 12-92Z" fill="#b87744" opacity=".55"/><path d="M-29-76Q-24-96 0-95Q24-96 29-76Q14-86 2-82Q-12-88-29-76Z" fill="#3a2018"/><circle cx="-12" cy="-65" r="6.5" fill="#2b1410"/><circle cx="12" cy="-65" r="6.5" fill="#2b1410"/><circle cx="-14" cy="-68" r="2.3" fill="#fff"/><circle cx="10" cy="-68" r="2.3" fill="#fff"/><path d="M-9-50Q0-36 9-50Z" fill="#7a2b22"/><ellipse cy="-56" rx="5" ry="4" fill="#b87744"/><circle cx="-21" cy="-54" r="5" fill="#f0705e" opacity=".55"/><circle cx="21" cy="-54" r="5" fill="#f0705e" opacity=".55"/><path d="M-27-94Q-10-112 6-146Q12-112 27-94Q0-84-27-94Z" fill="#e0263c"/><path d="M6-146Q12-112 27-94Q18-90 8-89Q12-116 6-146Z" fill="#a81529"/><circle cx="6" cy="-146" r="5" fill="#ffc22e"/></g>
+<g id="punso"><ellipse cx="322" cy="346" rx="66" ry="9" fill="#1a4f32"/><path d="M262 346C268 316 284 308 292 286C300 264 330 258 344 280C354 300 376 312 384 346Z" fill="url(#soil)"/><path d="M308 346C306 322 336 322 336 346Z" fill="#3d1e12"/><path d="M290 306q8 3 14 0M342 300q8 5 14 3M284 326q6 3 10 1" stroke="#6b361f" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+</defs></svg>
+
+<header><div class="in"><a href="https://carbilledoej.github.io/">Emmanuel John Carbilledo</a><a href="https://carbilledoej.github.io/">Portfolio</a><a href="https://github.com/carbilledoej">GitHub</a></div></header>
+
+<main>
+<div class="intro"><div class="in"><h1>Simple apps I made for everyday life</h1><p>By day I build and test the software inside vehicles. After work I make small, friendly apps. Tap a character to meet its app.</p></div></div>
+<nav class="yard" aria-label="Apps">
+<a href="#alkansaya"><svg viewBox="-110 -190 220 200" preserveAspectRatio="xMidYMax" aria-hidden="true"><use href="#tarsier"/></svg><span><b>AlkanSaya</b>Expense tracker</span></a>
+<a href="#bago-umalis"><svg viewBox="40 14 240 156" preserveAspectRatio="xMidYMax" aria-hidden="true"><ellipse cx="160" cy="163" rx="122" ry="7" fill="#1a4f32"/><path d="M50 82L140 24L230 82Z" fill="#c9523c"/><path d="M140 24L230 82H170Z" fill="#96331f"/><path d="M64 80H216V162H64Z" fill="#fff"/><path d="M64 82H216V90H64Z" fill="#c9d6dc"/><path d="M78 98h34v30H78zM168 98h34v30h-34z" fill="#ffd95a" stroke="#12303f" stroke-width="3"/><path d="M95 98v30M185 98v30" stroke="#12303f" stroke-width="2"/><path d="M124 108h32v54h-32z" fill="#e08a3c" stroke="#12303f" stroke-width="3"/><circle cx="149" cy="137" r="3" fill="#12303f"/><g transform="translate(246 162)"><path d="M-16 0V-14Q-14-22 0-20L10-18V0H5V-9H-9V0Z" fill="#8a5a34"/><circle cx="12" cy="-24" r="10" fill="#a06c41"/><path d="M4-32Q-3-28 2-16Q8-20 8-32Z" fill="#6b4224"/><circle cx="15" cy="-25" r="1.8" fill="#12303f"/><circle cx="22" cy="-22" r="2.4" fill="#12303f"/><path d="M-16-14Q-25-20-24-28" stroke="#8a5a34" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg><span><b>Bago Umalis</b>Leaving-home checklist</span></a>
+<a href="#inom-gamot"><svg viewBox="-90 -195 180 205" preserveAspectRatio="xMidYMax" aria-hidden="true"><use href="#plant"/></svg><span><b>Inom Gamot</b>Medicine reminder</span></a>
+<a href="#munting-duwende"><svg viewBox="-76 -156 152 164" preserveAspectRatio="xMidYMax" aria-hidden="true"><use href="#duwende"/></svg><span><b>Munting Duwende</b>Virtual pet game</span></a>
+</nav>
+
+<section class="band" id="alkansaya"><div class="in app">
+<div class="txt"><span class="state">Version 4, in use on my phone</span><h2>AlkanSaya</h2>
+<p class="lead">An expense tracker with a tarsier for company, so logging your spending feels less like a chore.</p>
+<ul><li>Add an expense quickly with the built-in number pad and favorites.</li><li>See planned and actual spending on one graph.</li><li>Get a reminder before each monthly bill is due.</li><li>Look back with a monthly recap.</li><li>Seasonal Philippine themes and folklore friends.</li></ul>
+<p class="note">Android. Flutter, Dart and SQLite. Records stay on the device.</p>
+<a class="btn" href="https://carbilledoej.github.io/expense-tracker/">See AlkanSaya</a></div>
+<div><div class="shots" id="shots" tabindex="0" role="region" aria-label="AlkanSaya screenshots"></div>
+<svg class="art" id="art" hidden viewBox="-130 -200 260 220" role="img" aria-label="A tarsier holding a peso coin"><circle cy="-95" r="102" fill="#fff3c9"/><use href="#tarsier"/></svg></div>
+</div></section>
+
+<section class="band" id="bago-umalis"><div class="in app flip">
+<div class="txt"><span class="state">First version, tested on an emulator</span><h2>Bago Umalis</h2>
+<p class="lead">“Before leaving.” A checklist that helps you leave the house without wondering about the gas, the lights or the door.</p>
+<ul><li>Asks if you are going out, then reminds you before you leave.</li><li>Large buttons and plain Tagalog, designed for older users.</li><li>The house falls asleep as you finish the list.</li></ul>
+<p class="note">Android.</p><p><strong>Try it:</strong> check off every item and watch the house.</p></div>
+<div class="phone"><svg id="house" viewBox="0 0 350 190" role="img" aria-label="A house whose lights go out as the list is completed"><rect id="sk" width="350" height="190" rx="18" fill="#a9d8ee"/><circle id="orb" cx="300" cy="40" r="18" fill="#ffc62e"/><path d="M0 158H350V172Q350 190 332 190H18Q0 190 0 172Z" fill="#3e8e5a"/><path d="M50 82L140 24L230 82Z" fill="#b8432f"/><path d="M64 80H216V162H64Z" fill="#fff"/><g stroke="#12303f" stroke-width="3"><rect id="w1" x="78" y="96" width="34" height="30" rx="3" fill="#ffd95a"/><rect id="w2" x="168" y="96" width="34" height="30" rx="3" fill="#ffd95a"/><rect id="dr" x="124" y="108" width="32" height="54" rx="3" fill="#e08a3c"/></g><circle cx="149" cy="136" r="3" fill="#12303f"/><path d="M252 128L282 106L312 128Z" fill="#b8432f"/><path d="M258 127h48v36h-48z" fill="#e9c08a"/><path d="M270 163V146A12 12 0 0 1 294 146V163Z" fill="#12303f"/><g id="out"><ellipse cx="238" cy="160" rx="15" ry="9" fill="#8a5a34"/><circle cx="226" cy="149" r="8" fill="#8a5a34"/><circle cx="224" cy="148" r="1.6" fill="#12303f"/></g><g id="inn" opacity="0"><circle cx="282" cy="153" r="8" fill="#8a5a34"/><path d="M273 142V163M282 136V163M291 142V163" stroke="#c9d6dc" stroke-width="2"/></g></svg>
+<h3 id="left" aria-live="polite"></h3><div id="list"></div></div>
+</div></section>
+
+<section class="band" id="inom-gamot"><div class="in app">
+<div class="txt"><span class="state">First version working</span><h2>Inom Gamot</h2>
+<p class="lead">“Take medicine.” One screen shows who in the family needs medicine now, pets included.</p>
+<ul><li>Choose who it is for, what medicine, when and why.</li><li>Late, due now, later and done each have their own colour and words.</li><li>Uses the same large, clear design as Bago Umalis.</li></ul>
+<p class="note">Android.</p><p><strong>Try it:</strong> tap a card to mark the medicine as taken. Names and medicines are samples.</p></div>
+<div class="phone"><h3 id="due" aria-live="polite"></h3><div id="meds"></div></div>
+</div></section>
+
+<section class="band" id="munting-duwende"><div class="in app flip">
+<div class="txt"><span class="state">Playable in your browser</span><h2>Munting Duwende</h2>
+<p class="lead">A virtual pet from Philippine folklore. Say “tabi-tabi po” and a small duwende may come out of its punso.</p>
+<ul><li>Feed it, sweep its mound, play hide and seek and leave offerings.</li><li>It sulks when you forget your manners.</li><li>How you care for it decides which of four adults it becomes.</li></ul>
+<p class="note">Browser prototype. HTML, CSS, JavaScript and SVG.</p>
+<a class="btn" href="munting-duwende/index.html">Play the game</a></div>
+<div class="scene"><svg viewBox="60 110 340 270" role="img" aria-label="A duwende beside its mound at sunset"><defs><linearGradient id="dusk" x2="0" y2="1"><stop offset="0" stop-color="#e8618c"/><stop offset="1" stop-color="#ffc27a"/></linearGradient></defs><path d="M60 110H400V380H60Z" fill="url(#dusk)"/><circle cx="288" cy="196" r="30" fill="#ffe08a"/><path d="M0 262Q100 190 200 236T330 206T460 220V400H0Z" fill="#a8788f"/><path d="M0 286Q100 232 220 262T460 256V400H0Z" fill="#4f9f6b"/><path d="M0 300Q100 276 200 290T460 288V400H0Z" fill="#3f8f45"/><path d="M0 348Q150 318 460 346V400H0Z" fill="#2f7a3b"/><use href="#punso"/><use href="#duwende" transform="translate(170 352) scale(1.35)"/></svg></div>
+</div></section>
+
+<section class="band" id="how"><div class="in"><h2>How I build them</h2><div class="steps">
+<div><h3>Draw it first</h3><p>I settle the screens in a mockup before any code.</p></div>
+<div><h3>Add one thing at a time</h3><p>Each release is small enough to test properly.</p></div>
+<div><h3>Test, then save</h3><p>A change goes to Git once it works on the emulator or phone.</p></div>
+<div><h3>Use AI with care</h3><p>I build with AI assistance, and I decide what ships.</p></div>
+</div></div></section>
+</main>
+
+<footer class="band"><div class="in"><div><h3>Emmanuel John Carbilledo</h3><p>Senior Software Engineer and app maker</p></div><div class="ln"><a href="https://carbilledoej.github.io/">Portfolio</a><a href="https://github.com/carbilledoej">GitHub</a><a href="mailto:carbilledo.ej123@gmail.com">carbilledo.ej123@gmail.com</a></div></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// AlkanSaya screenshots come from the app's own page; if none can load, show the mascot drawing
+const base='https://carbilledoej.github.io/expense-tracker/Screenshot_20261231_';
+const shots=[['155619','Home screen with monthly spending'],['155657','Adding an expense with the number pad'],['155626','Budget and spending graph'],['155636','Monthly list of expenses'],['155643','Goals and streaks']];
+for(const [n,alt] of shots){const im=new Image();im.alt=alt;im.onerror=()=>{im.remove();if(!$('shots').children.length){$('shots').hidden=true;$('art').removeAttribute('hidden')}};$('shots').append(im);im.src=base+n+'.jpg'}
+
+const todo=[['gas','Isara ang gas','Turn off the gas'],['plug','Bunutin ang plantsa','Unplug the iron'],['light','Patayin ang ilaw','Turn off the lights'],['dog','I-lock ang kulungan','Lock the dog cage'],['door','I-lock ang pinto','Lock the door']],done={gas:true};
+$('list').innerHTML=todo.map(t=>`<button id="t-${t[0]}" data-k="${t[0]}"><i></i><span>${t[1]}<small>${t[2]}</small></span></button>`).join('');
+const paint=()=>{const left=todo.filter(t=>!done[t[0]]).length,f=(i,v)=>$(i).setAttribute('fill',v);
+  for(const t of todo)$('t-'+t[0]).setAttribute('aria-pressed',!!done[t[0]]);
+  $('left').textContent=left?left+' na lang bago umalis':'Tulog na ang bahay!';
+  f('sk',left?'#a9d8ee':'#1d3a5f');f('orb',left?'#ffc62e':'#f4f1d8');f('w1',done.light?'#3c5261':'#ffd95a');f('w2',done.plug?'#3c5261':'#ffd95a');f('dr',done.door?'#21734a':'#e08a3c');
+  $('out').setAttribute('opacity',done.dog?0:1);$('inn').setAttribute('opacity',done.dog?1:0)};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){done[b.dataset.k]=!done[b.dataset.k];paint()}};paint();
+
+const tao=c=>`<path d="M10 49C10 36 46 36 46 49A28 28 0 0 1 10 49Z" fill="${c}"/><circle cx="28" cy="24" r="12" fill="#e9c08a"/><path d="M16 23C15 8 41 8 40 23C34 21 31 17 28 17C25 17 22 21 16 23Z" fill="#12303f"/>`;
+const eyes='<circle cx="22" cy="28" r="2.4" fill="#12303f"/><circle cx="34" cy="28" r="2.4" fill="#12303f"/>';
+const fam=[['Tatay','Amlodipine',tao('#21734a'),'HULI NA! Dapat 8:00 AM','#b8432f','#fff'],['Nanay','Metformin',tao('#0f5c8c'),'NGAYON NA, 12:00 PM','#ffc62e','#12303f'],
+['Bantay','Gamot sa balat','<circle cx="28" cy="30" r="15" fill="#e9c08a"/><path d="M17 17C7 17 8 34 14 37C18 34 19 24 17 17ZM39 17C49 17 48 34 42 37C38 34 37 24 39 17Z" fill="#8a5a34"/>'+eyes+'<path d="M24 34H32L28 38Z" fill="#12303f"/>','Mamaya, 6:00 PM','#d5e6ef','#12303f'],
+['Muning','Pampurga','<path d="M14 30V11L24 18H32L42 11V30A14 14 0 0 1 14 30Z" fill="#e08a3c"/>'+eyes+'<path d="M26 33H30L28 35.5Z" fill="#12303f"/>','Mamaya, 9:00 PM','#d5e6ef','#12303f']],taken={};
+$('meds').innerHTML=fam.map((p,i)=>`<button id="m-${i}" data-k="${i}"><span class="who"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#d5e6ef"/>${p[2]}</svg><span><b>${p[0]}</b>${p[1]}</span></span><em></em></button>`).join('');
+const show=()=>{const n=[0,1].filter(i=>!taken[i]).length;$('due').textContent=n?n+' ang kailangan na ng gamot':'Walang kailangang gamot ngayon';
+  fam.forEach((p,i)=>{const b=$('m-'+i),e=b.lastChild,d=taken[i];b.setAttribute('aria-pressed',!!d);e.textContent=d?'Tapos na':p[3];e.style.background=d?'#21734a':p[4];e.style.color=d?'#fff':p[5];b.style.borderColor=d?'#21734a':p[4]})};
+$('meds').onclick=e=>{const b=e.target.closest('button');if(b){taken[b.dataset.k]=!taken[b.dataset.k];show()}};show();
+}
+</script>
+</body>
+</html>
