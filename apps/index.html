@@ -35,6 +35,7 @@ header a:first-child{margin-right:auto;text-decoration:none}
 .yard span{height:90px;padding:6px 10px 0;text-align:center;line-height:1.25;font-size:16px}
 .yard b{display:block;font:700 clamp(20px,2vw,26px)/1.15 "Baloo 2","Trebuchet MS",sans-serif}
 .yard a:hover svg{transform:translateY(-6px)}.yard svg{transition:transform .2s}
+#store{background:var(--ink);color:#fff;padding-block:26px}#store .in{display:flex;gap:20px;align-items:center}#store svg{flex:none;width:60px}#store strong{display:block;font:700 24px/1.15 "Baloo 2","Trebuchet MS",sans-serif;margin-bottom:4px}
 /* app bands */
 .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .txt{display:grid;gap:16px;justify-items:start}
@@ -104,6 +105,8 @@ footer .ln{display:flex;flex-wrap:wrap;gap:4px 24px}footer .ln a{display:inline-
 <a href="#inom-gamot"><svg viewBox="-90 -195 180 205" preserveAspectRatio="xMidYMax" aria-hidden="true"><use href="#plant"/></svg><span><b>Inom Gamot</b>Medicine reminder</span></a>
 <a href="#munting-duwende"><svg viewBox="-76 -156 152 164" preserveAspectRatio="xMidYMax" aria-hidden="true"><use href="#duwende"/></svg><span><b>Munting Duwende</b>Virtual pet game</span></a>
 </nav>
+
+<aside class="band" id="store" aria-label="Availability"><div class="in"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24L24 6L44 24V27H4Z" fill="#ffc62e"/><path d="M9 25H39V43H9Z" fill="#fff"/><path d="M24 39C12 32 16 25 21 27Q23 28 24 30Q25 28 27 27C32 25 36 32 24 39Z" fill="#c9523c"/></svg><p><strong>Not on the App Store or Google Play yet</strong>For now, these apps are only for my own and my family’s use.</p></div></aside>
 
 <section class="band" id="alkansaya"><div class="in app">
 <div class="txt"><span class="state">Version 4, in use on my phone</span><h2>AlkanSaya</h2>
