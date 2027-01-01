@@ -63,6 +63,7 @@ ul{margin:0;padding-left:1.1em;display:grid;gap:6px;max-width:58ch}
 #meds em{display:block;font-style:normal;font-weight:700;padding:6px 12px;font-size:17px}
 .shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px}
 .shots img{flex:none;width:min(66vw,250px);border-radius:26px;border:7px solid #0b1f2a;scroll-snap-align:start;background:#fff}
+.shots img{height:auto}.sh{margin:clamp(32px,4vw,56px) 0 14px}
 .art{width:100%;max-width:440px;margin-inline:auto;display:block}
 #alkansaya{background:var(--mango)}
 #bago-umalis{background:var(--blue);color:#fff}#bago-umalis .state{background:#fff;color:var(--ink)}
@@ -115,13 +116,13 @@ footer .ln{display:flex;flex-wrap:wrap;gap:4px 24px}footer .ln a{display:inline-
 </div></section>
 
 <section class="band" id="bago-umalis"><div class="in app flip">
-<div class="txt"><span class="state">First version, tested on an emulator</span><h2>Bago Umalis</h2>
+<div class="txt"><span class="state">First version, running on my phone</span><h2>Bago Umalis</h2>
 <p class="lead">“Before leaving.” A checklist that helps you leave the house without wondering about the gas, the lights or the door.</p>
-<ul><li>Asks if you are going out, then reminds you before you leave.</li><li>Large buttons and plain Tagalog, designed for older users.</li><li>The house falls asleep as you finish the list.</li></ul>
+<ul><li>Asks if you are going out, then reminds you before you leave.</li><li>Large buttons and plain Tagalog, designed for older users.</li><li>Add your own items and places, and check when you last left.</li><li>Guidance can be read aloud.</li><li>Finished lists grow a garden.</li></ul>
 <p class="note">Android.</p><p><strong>Try it:</strong> check off every item and watch the house.</p></div>
 <div class="phone"><svg id="house" viewBox="0 0 350 190" role="img" aria-label="A house whose lights go out as the list is completed"><rect id="sk" width="350" height="190" rx="18" fill="#a9d8ee"/><circle id="orb" cx="300" cy="40" r="18" fill="#ffc62e"/><path d="M0 158H350V172Q350 190 332 190H18Q0 190 0 172Z" fill="#3e8e5a"/><path d="M50 82L140 24L230 82Z" fill="#b8432f"/><path d="M64 80H216V162H64Z" fill="#fff"/><g stroke="#12303f" stroke-width="3"><rect id="w1" x="78" y="96" width="34" height="30" rx="3" fill="#ffd95a"/><rect id="w2" x="168" y="96" width="34" height="30" rx="3" fill="#ffd95a"/><rect id="dr" x="124" y="108" width="32" height="54" rx="3" fill="#e08a3c"/></g><circle cx="149" cy="136" r="3" fill="#12303f"/><path d="M252 128L282 106L312 128Z" fill="#b8432f"/><path d="M258 127h48v36h-48z" fill="#e9c08a"/><path d="M270 163V146A12 12 0 0 1 294 146V163Z" fill="#12303f"/><g id="out"><ellipse cx="238" cy="160" rx="15" ry="9" fill="#8a5a34"/><circle cx="226" cy="149" r="8" fill="#8a5a34"/><circle cx="224" cy="148" r="1.6" fill="#12303f"/></g><g id="inn" opacity="0"><circle cx="282" cy="153" r="8" fill="#8a5a34"/><path d="M273 142V163M282 136V163M291 142V163" stroke="#c9d6dc" stroke-width="2"/></g></svg>
 <h3 id="left" aria-live="polite"></h3><div id="list"></div></div>
-</div></section>
+</div><div class="in"><h3 class="sh">Screens from the app</h3><div class="shots" tabindex="0" role="region" aria-label="Bago Umalis screenshots"><img src="bago-umalis/home.jpg" alt="Home screen asking if you are going out, with a house at night" width="720" height="1415" loading="lazy"><img src="bago-umalis/checklist.jpg" alt="Checklist of things to do before leaving" width="720" height="1415" loading="lazy"><img src="bago-umalis/garden.jpg" alt="Garden that grows as lists are completed" width="720" height="1415" loading="lazy"><img src="bago-umalis/edit.jpg" alt="Editing the list and seeing the last check" width="720" height="1415" loading="lazy"><img src="bago-umalis/add.jpg" alt="Adding an item and choosing its place in the house" width="720" height="1415" loading="lazy"><img src="bago-umalis/help.jpg" alt="Help guide explaining the app" width="720" height="1415" loading="lazy"></div></div></section>
 
 <section class="band" id="inom-gamot"><div class="in app">
 <div class="txt"><span class="state">First version working</span><h2>Inom Gamot</h2>
